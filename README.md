@@ -48,9 +48,26 @@ Or it defaults to `/home/kaptaan/C2/sliver/profiles/mcp_local_127.0.0.1.cfg`.
 
 ## Usage
 
-### With Claude Code
+### With Claude Code (CLI)
 
-Add to your MCP config (`.claude/settings.json` or similar):
+The quickest way is `claude mcp add`:
+
+```bash
+# Project-scoped (recommended — only available in this project)
+claude mcp add sliver -s project -e SLIVER_CONFIG=/path/to/operator.cfg -- /path/to/sliver-mcp/venv/bin/python /path/to/sliver-mcp/sliver_mcp_server.py
+
+# User-scoped (available in every project)
+claude mcp add sliver -s user -e SLIVER_CONFIG=/path/to/operator.cfg -- /path/to/sliver-mcp/venv/bin/python /path/to/sliver-mcp/sliver_mcp_server.py
+
+# Local-scoped (default — current directory only, not committed)
+claude mcp add sliver -e SLIVER_CONFIG=/path/to/operator.cfg -- /path/to/sliver-mcp/venv/bin/python /path/to/sliver-mcp/sliver_mcp_server.py
+```
+
+Replace `/path/to/sliver-mcp` and `/path/to/operator.cfg` with your actual paths.
+
+### With Claude Code (manual config)
+
+Alternatively, add to `.claude/settings.json` (project) or `~/.claude/settings.json` (user):
 
 ```json
 {
