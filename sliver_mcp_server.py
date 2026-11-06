@@ -2294,6 +2294,42 @@ async def implant_execute_windows(
 
 
 # ═══════════════════════════════════════════════════════════════════════
+# OPEN / CLOSE SESSIONS FROM BEACONS
+# ═══════════════════════════════════════════════════════════════════════
+
+@mcp.tool()
+async def open_session_from_beacon(beacon_id: str, delay: int = 0) -> str:
+    """Open an interactive session from a beacon. The beacon will spawn an interactive
+    session on its next check-in.
+
+    Args:
+        beacon_id: The beacon ID to open a session from.
+        delay: Delay in seconds before opening (0 for immediate on next check-in).
+    """
+    interactive = await _interact_beacon(beacon_id)
+    req = sliver_pb2.OpenSession(Delay=delay)
+    result = await interactive._stub.OpenSession(
+        interactive._request(req), timeout=interactive.timeout
+    )
+    return _format_implant_result(result)
+
+
+@mcp.tool()
+async def close_interactive_session(session_id: str) -> str:
+    """Close an interactive session (the implant reverts to beacon mode if it was a beacon).
+
+    Args:
+        session_id: The session ID to close.
+    """
+    client = await _get_client()
+    req = sliver_pb2.CloseSession()
+    req.Request.SessionID = session_id
+    req.Request.Timeout = 60
+    await client._stub.CloseSession(req)
+    return json.dumps({"status": "closed", "session_id": session_id})
+
+
+# ═══════════════════════════════════════════════════════════════════════
 # ENTRY POINT
 # ═══════════════════════════════════════════════════════════════════════
 
