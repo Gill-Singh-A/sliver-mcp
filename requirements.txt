@@ -1,0 +1,4 @@
+sliver-py>=0.0.19
+mcp>=2.0.0
+grpcio>=1.47
+protobuf>=4.0
