@@ -17,7 +17,7 @@ def build_parser():
     p.add_argument("--implant-id", required=True, help="Session or beacon ID")
     p.add_argument("--implant-type", default="session", choices=["session", "beacon"])
     p.add_argument("--exe", required=True, help="Command/binary to execute")
-    p.add_argument("--args", nargs="*", default=None, help="Arguments to the command")
+    p.add_argument("--args", default=None, metavar="ARGS", help="Arguments string; use = syntax for flags: --args='-a -v'")
     p.add_argument("--no-output", action="store_true", help="Do not capture stdout")
     return p
 
@@ -27,7 +27,9 @@ async def run(args):
         interactive = await interact_session(client, args.implant_id)
     else:
         interactive = await interact_beacon(client, args.implant_id)
-    result = await interactive.execute(args.exe, args.args, output=not args.no_output)
+    import shlex
+    cmd_args = shlex.split(args.args) if args.args else []
+    result = await interactive.execute(args.exe, cmd_args, output=not args.no_output)
     import asyncio as _asyncio
     if isinstance(result, _asyncio.Future):
         print(json.dumps({"status": "task_queued", "note": "Beacon task queued."}))

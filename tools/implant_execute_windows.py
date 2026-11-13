@@ -17,7 +17,7 @@ def build_parser():
     p.add_argument("--implant-id", required=True, help="Session or beacon ID")
     p.add_argument("--implant-type", default="session", choices=["session", "beacon"])
     p.add_argument("--path", required=True, help="Path to the executable")
-    p.add_argument("--args", nargs="*", default=[], help="Arguments to pass")
+    p.add_argument("--args", default="", metavar="ARGS", help="Arguments string; use = for flags: --args='/S /silent'")
     p.add_argument("--output", action="store_true", default=True, help="Capture output (default: true)")
     p.add_argument("--no-output", action="store_false", dest="output", help="Do not capture output")
     p.add_argument("--use-token", action="store_true", default=False, help="Use current token for execution")
@@ -33,7 +33,7 @@ async def run(args):
         interactive = await interact_beacon(client, args.implant_id)
     req = sliver_pb2.ExecuteWindowsReq(
         Path=args.path,
-        Args=args.args,
+        Args=args.args or "",
         Output=args.output,
         UseToken=args.use_token,
         PPid=args.ppid,
