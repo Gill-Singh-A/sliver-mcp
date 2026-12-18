@@ -13,7 +13,7 @@ from typing import Any, Optional
 from google.protobuf.json_format import MessageToDict
 from mcp.server.mcpserver import MCPServer as FastMCP
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "venv", "lib", "python3.13", "site-packages"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "venv", "lib", "python3.14", "site-packages"))
 import sliver
 from sliver.protobuf import client_pb2, common_pb2, sliver_pb2
 
